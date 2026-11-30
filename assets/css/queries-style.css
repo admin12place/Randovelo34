@@ -8,6 +8,9 @@
 /*Les polices de caractère*/
 /*Les couleurs*/
 @media (max-width: 783px) {
+  .site-header .logo-container {
+    display: flex;
+  }
   .site-header .menu-container nav {
     padding-top: 15px;
   }
