@@ -1,0 +1,78 @@
+                /********************/
+                /*LES MEDIAS QUERIES*/
+                /********************/
+
+@use 'settings' as *;//Intégre le _settings.scss(Toutes les variables SCSS)
+
+@media (max-width: 1200px) {
+
+}
+
+@media (max-width: 783px) {//Tablettes
+    .site-header {
+        .logo-container {
+        }
+        .menu-container {
+            nav {
+                padding-top: 15px;
+                .burger-menu {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 5px;
+                    background: transparent;
+                    border: none;
+                    width: 35px;
+                    height: 100%;
+                    opacity: 1;
+                    visibility: visible;
+                    transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
+
+                    cursor: pointer;
+                    span {
+                        height: 3px;
+                        background-color: $black-black;
+                        border-radius: 3px;
+                        transition: background-color 0.5s ease;
+                    }
+                    &:hover > span {
+                        background-color: $azur-light;
+                    }
+                    &.undisplayed {
+                        opacity: 0;
+                        visibility: hidden;
+                        pointer-events: none;
+                    }
+                }
+                .primary-menu-container {
+                    opacity: 1;
+                    visibility: visible;
+                    transform: translate(-10px, -30px);
+                    transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
+                    &.undisplayed {
+                        opacity: 0;
+                        visibility: hidden;
+                        transform: translate(-10px, -30px);
+                        pointer-events: none;
+                    }
+                    .menu-wrapper {
+                        display: flex;
+                        flex-direction: column;
+                        padding: 15px;
+                        background-color: $white-white;
+                        border-radius: 15px;
+                    }   
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 576px) {
+    .site-header {
+        .socials-container {
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+        }
+    }
+}

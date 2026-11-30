@@ -42,21 +42,28 @@ function trentequatre_assets() {
         'settings',
         get_template_directory_uri() . '/assets/css/_settings.scss',
         [],
-        '1.0'
+        filemtime(get_template_directory() . '/assets/css/_settings.css')
     );
 
     wp_enqueue_style(
         'main-style',
         get_template_directory_uri() . '/assets/css/main-style.css',
         [],
-        '1.0'
+        filemtime(get_template_directory() . '/assets/css/main-style.css')
     );
 
     wp_enqueue_style(
         'add-style',
         get_template_directory_uri() . '/assets/css/add-style.css',
         [],
-        '1.0'
+        filemtime(get_template_directory() . '/assets/css/add-style.css')
+    );
+
+    wp_enqueue_style(
+        'queries-style',
+        get_template_directory_uri() . '/assets/css/queries-style.css',
+        [],
+        filemtime(get_template_directory() . '/assets/css/queries-style.css')
     );
 
     wp_enqueue_script(

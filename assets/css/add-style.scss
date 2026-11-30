@@ -2,4 +2,77 @@
                 /*CSS ADDITIONNEL*/
                 /*****************/
 
-@use 'settings' as *;//Intégre le _settings.scss
+@use 'settings' as *;//Intégre le _settings.scss(Toutes les variables SCSS)
+
+.site-header {
+    padding-top: var(--wp-admin--admin-bar--height, 0px);
+    display: flex;
+    flex-direction: row;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    height: 100px;
+    .logo-container {
+        background-color: beige;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0 clamp(15px, 1.5vw, 30px);
+        .header-logo {
+            width: clamp(150px, 15vw, 225px);
+            height: auto;
+        }
+    }
+    .menu-container {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-end;
+        align-items:flex-start;
+        width: 100%;
+        padding: 25px;
+        nav {
+            position: relative;
+            .burger-menu {
+                display: none;
+                span {
+                    display: block;
+                    width: 100%;
+                    height: 3px;
+                    margin: 0;
+                    background-color: $black-black;
+                    transition: background-color 0.5s ease;
+                    border-radius: 5px;
+                }
+            }
+            .primary-menu-container {
+                .menu-wrapper {
+                    display: flex;
+                    flex-direction: row;
+                    gap: 15px;
+                    margin: 0;
+                    padding: 10px 0;
+                }
+            }
+        }
+    }
+    .socials-container {
+        display: flex;
+        flex-direction: row;
+        height: 100%;
+        align-items: center;
+        padding: 0 15px 0 0;
+        gap: 15px;
+        .social-link {
+            .social-image {
+                width: 35px;
+                height: auto;
+            }
+        }
+
+    }
+}
+
+.site-content {
+
+}

@@ -2,6 +2,7 @@
 /***************/
 /*CSS GÉNÉRIQUE*/
 /***************/
+/*Ne contient que le CSS des balises natives HTML*/
 /***********************************/
 /*VARIABLES GLOBALES POUR LES .SCSS*/
 /***********************************/
@@ -15,8 +16,16 @@ h1, h2, h3, h4, h5, h6 {
   font-family: "Amatic SC", verdana;
 }
 
+li {
+  list-style: none;
+}
+
 /*Les liens*/
 a {
   text-decoration: none;
   color: #000000;
+  transition: color 0.4s ease;
+}
+a:hover {
+  color: #90b9d3;
 }/*# sourceMappingURL=main-style.css.map */
