@@ -14,11 +14,10 @@
     z-index: 100;
     height: 100px;
     .logo-container {
-        background-color: beige;
         display: flex;
         flex-direction: column;
         justify-content: center;
-        padding: 0 clamp(15px, 1.5vw, 30px);
+        padding: 0 0 0 clamp(15px, 1.5vw, 30px);
         .header-logo {
             width: clamp(150px, 15vw, 225px);
             height: auto;
@@ -61,7 +60,7 @@
         flex-direction: row;
         height: 100%;
         align-items: center;
-        padding: 0 15px 0 0;
+        padding: 0 clamp(15px, 1.5vw, 30px) 0 0;
         gap: 15px;
         .social-link {
             .social-image {
@@ -74,5 +73,108 @@
 }
 
 .site-content {
-    
+    flex: 1;
+    margin-top: 100px;
+    padding: 0 clamp(15px, 1.5vw, 30px);
+    .page-content {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+.site-footer {
+    color: $ocean-dark;
+    font-size: 13px;
+    border-top: 3px solid $azur-white;
+    .footer-content {
+        display: flex;
+        flex-direction: row;
+        min-height: 100px;
+        justify-content: center;
+        padding: 0 clamp(15px, 1.5vw, 30px);
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: clamp(210px, 20%, 300px);
+            padding: 5px;
+            .title-container {
+                margin: 15px 0px;
+                h2 {
+                    margin: 0;
+                    text-align: center;
+                }
+                h3 {
+                    margin: 0;
+                    text-align: center;
+                }
+            }
+            p {
+                margin: 5px 0;
+                text-align: center;
+            }
+            
+        }
+        .footer-infos {
+        }
+        .footer-socials {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            //gap: 20px;
+            .socials-container {
+                display: flex;
+                flex-direction: row;
+                gap: 20px;
+                .social-link {
+                    .social-image {
+                        width: 35px;
+                        height: auto;
+                    }
+                }
+            }
+        }
+        .footer-menu {
+            display: flex;
+            justify-content: center;
+            .footer-menu-nav {
+                width: fit-content;
+                .footer-menu-container {
+                    .menu-wrapper {
+                        padding: 0;
+                        .menu-item {
+                            margin: 3px 0;
+                        }
+                    }
+                }
+
+            }
+        }
+        .footer-sign-in {
+            margin: 15px 0;
+            padding: 5px;
+            .sign-in-container {
+                h2 {
+                    margin: 0;
+                    text-align: center;
+                }
+                p {
+                    font-size: 12px;
+                }
+            }
+        } 
+    }
+    .footer-basis {
+        display: flex;
+        justify-content: space-between;
+        padding: 0 clamp(15px, 1.5vw, 30px);
+        align-items: center;
+        height: 50px;
+        background-color: $azur-white;
+        p {
+            text-align: center;
+        }
+    }
 }

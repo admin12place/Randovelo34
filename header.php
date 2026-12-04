@@ -63,8 +63,6 @@
                 </a>
             <?php endforeach; ?>
 
-
-
     </section>
 
 </header>

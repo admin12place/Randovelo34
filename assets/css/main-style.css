@@ -13,7 +13,7 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: "Amatic SC", verdana;
+  font-family: "Cagliostro", verdana;
 }
 
 li {
@@ -22,10 +22,98 @@ li {
 
 /*Les liens*/
 a {
+  display: inline-block;
   text-decoration: none;
   color: #000000;
-  transition: color 0.4s ease;
+  scale: 1;
+  transition: color 0.4s ease, scale 0.4s ease;
 }
 a:hover {
   color: #90b9d3;
+  scale: 1.2;
+}
+
+.conceptor {
+  font-style: italic;
+  font-weight: 800;
+}
+
+/*CSS DU FORMULAIRE D'INSCRIPTION DU FOOTER*/
+.tnp-subscription {
+  display: flex;
+  flex-direction: column;
+  margin: auto;
+}
+.tnp-subscription form .tnp-field .tnp-email {
+  background-color: #e5eff5;
+  border-radius: 10px;
+}
+.tnp-subscription form .tnp-field-button {
+  text-align: center !important;
+}
+.tnp-subscription form .tnp-field-button .tnp-submit {
+  background-color: #e5eff5;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #244454;
+  transition: background-color 0.4s ease;
+}
+.tnp-subscription form .tnp-field-button .tnp-submit:hover {
+  background-color: #90b9d3;
+}
+
+.tnp-profile {
+  max-width: 100% !important;
+  display: flex !important;
+  justify-content: center;
+}
+.tnp-profile form {
+  width: clamp(250px, 33%, 500px);
+}
+.tnp-profile form input {
+  background-color: #e5eff5;
+  border-radius: 10px;
+}
+.tnp-profile form .tnp-field-button {
+  text-align: center !important;
+}
+.tnp-profile form .tnp-field-button .tnp-submit {
+  background-color: #e5eff5 !important;
+  border-radius: 10px;
+  color: #244454;
+  width: 200px;
+  cursor: pointer;
+  scale: 1;
+  transition: background-color 0.4s ease;
+}
+.tnp-profile form .tnp-field-button .tnp-submit:hover {
+  background-color: #90b9d3 !important;
+}
+
+.tnp-button-unsubscribe {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.tnp-button-unsubscribe .tnp-submit {
+  cursor: pointer;
+  background-color: #e5eff5 !important;
+  border-radius: 10px !important;
+  color: #244454 !important;
+  width: 200px;
+  transition: background-color 0.4s ease;
+}
+.tnp-button-unsubscribe .tnp-submit:hover {
+  background-color: #90b9d3 !important;
+}
+
+.tnp-article {
+  width: clamp(250px, 50vw, 520px);
+  margin: 20px auto;
+  padding: 10px;
+  border: 1px solid #90b9d3;
+  border-radius: 15px;
+}
+.tnp-article h1.tnp-article-title {
+  text-align: center;
 }/*# sourceMappingURL=main-style.css.map */

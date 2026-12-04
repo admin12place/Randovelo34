@@ -67,4 +67,15 @@
     justify-content: center;
     gap: 5px;
   }
+  .site-footer .footer-content {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .site-footer .footer-content .footer-column {
+    width: 100%;
+  }
+  .site-footer .footer-basis {
+    flex-direction: column;
+    height: auto;
+  }
 }/*# sourceMappingURL=queries-style.css.map */

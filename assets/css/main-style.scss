@@ -5,12 +5,14 @@
 
 @use 'settings' as *;//Intégre le _settings.scss(Toutes les variables SCSS)
 
+
+
 body {
     font-family: $nunito_sans;
 }
 
 h1, h2, h3, h4, h5, h6 {
-    font-family: $amatic_sc;
+    font-family: $cagliostro;
 }
 
 li {
@@ -19,10 +21,111 @@ li {
 
 /*Les liens*/
 a{
+    display: inline-block;
     text-decoration: none;
     color: $black-black;
-    transition: color 0.4s ease;
+    scale: 1;
+    transition: color 0.4s ease, scale 0.4s ease;
     &:hover {
         color: $azur-light;
+        scale: 1.2;
     }
 }
+
+.conceptor {
+    font-style: italic;
+    font-weight: 800;
+}
+
+/*CSS DU FORMULAIRE D'INSCRIPTION DU FOOTER*/
+.tnp-subscription {
+    display: flex;
+    flex-direction: column;
+    margin: auto;
+    form {
+        .tnp-field {
+            .tnp-email {
+                background-color: $azur-white;
+                border-radius: 10px;
+            }
+        }
+        .tnp-field-button {
+            text-align: center !important;
+            .tnp-submit {
+                background-color: $azur-white;
+                border-radius: 10px;
+                cursor: pointer;
+                color: $ocean-dark;
+                transition: background-color 0.4s ease;
+                &:hover {
+                    background-color: $azur-light;
+                }
+            }
+        }
+    }
+}
+
+.tnp-profile {
+    max-width: 100% !important;
+    display: flex !important;
+    justify-content: center;
+    form {
+        width: clamp(250px, 33%, 500px);
+        input {
+            background-color: $azur-white;
+            border-radius: 10px;
+        }
+        .tnp-field-button {
+            text-align: center !important;
+            .tnp-submit {
+                background-color: $azur-white !important;
+                border-radius: 10px;
+                color: $ocean-dark;
+                width: 200px;
+                cursor: pointer;
+                scale: 1;
+                transition: background-color 0.4s ease;
+                &:hover {
+                    background-color: $azur-light !important;
+                }
+            }
+        }
+    }
+}
+.tnp-button-unsubscribe {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    .tnp-submit {
+        cursor: pointer;
+        background-color: $azur-white !important;
+        border-radius: 10px !important;
+        color: $ocean-dark !important;
+        width: 200px;
+        transition: background-color 0.4s ease;
+                &:hover {
+                    background-color: $azur-light !important;
+                }
+    }
+}
+
+.tnp-article {
+    width: clamp(250px, 50vw, 520px);
+    margin: 20px auto;
+    padding: 10px;
+    border: 1px solid $azur-light;
+    border-radius: 15px;
+    h1.tnp-article-title {
+        text-align: center;
+    }
+    p.tnp-article-text {
+
+    }
+    .tnp-article-button {
+
+    }
+    .tnp-article-signature {
+
+    }
+}
+
