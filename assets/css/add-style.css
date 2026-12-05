@@ -8,14 +8,9 @@
 /*Les polices de caractère*/
 /*Les couleurs*/
 .site-header {
-  padding-top: var(--wp-admin--admin-bar--height, 0px);
-  display: flex;
-  flex-direction: row;
-  position: fixed;
-  top: 0;
   width: 100%;
-  z-index: 100;
   height: 100px;
+  background-color: #ffffff;
 }
 .site-header .logo-container {
   display: flex;
@@ -70,11 +65,6 @@
   height: auto;
 }
 
-.site-content {
-  flex: 1;
-  margin-top: 100px;
-  padding: 0 clamp(15px, 1.5vw, 30px);
-}
 .site-content .page-content {
   display: flex;
   flex-direction: column;
@@ -95,7 +85,7 @@
 .site-footer .footer-content .footer-column {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   width: clamp(210px, 20%, 300px);
   padding: 5px;
@@ -115,11 +105,14 @@
   margin: 5px 0;
   text-align: center;
 }
+.site-footer .footer-content {
+  /*.footer-infos {
+  }*/
+}
 .site-footer .footer-content .footer-socials {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
 }
 .site-footer .footer-content .footer-socials .socials-container {
   display: flex;
@@ -132,7 +125,6 @@
 }
 .site-footer .footer-content .footer-menu {
   display: flex;
-  justify-content: center;
 }
 .site-footer .footer-content .footer-menu .footer-menu-nav {
   width: -moz-fit-content;

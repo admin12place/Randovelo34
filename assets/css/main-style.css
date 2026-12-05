@@ -8,8 +8,40 @@
 /***********************************/
 /*Les polices de caractère*/
 /*Les couleurs*/
+:root {
+  --header-height: 100px;
+  --admin-bar-height: var(--wp-admin--admin-bar--height, 0px);
+}
+
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--admin-bar-height));
   font-family: "Nunito sans", sans-serif;
+}
+
+header {
+  position: fixed;
+  top: var(--admin-bar-height);
+  height: var(--header-height);
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  z-index: 100;
+}
+
+main {
+  position: relative;
+  flex: 1 0 auto;
+  margin-top: calc(var(--header-height));
+  padding: 0 clamp(15px, 1.5vw, 30px);
+}
+
+footer {
+  flex-shrink: 0;
+  color: #244454;
+  font-size: 13px;
+  border-top: 3px solid #e5eff5;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -31,6 +63,11 @@ a {
 a:hover {
   color: #90b9d3;
   scale: 1.2;
+}
+
+.page-content {
+  width: 80vw;
+  margin: auto;
 }
 
 .conceptor {
@@ -62,6 +99,7 @@ a:hover {
   background-color: #90b9d3;
 }
 
+/*page profile de the newsletter plugin*/
 .tnp-profile {
   max-width: 100% !important;
   display: flex !important;
@@ -90,6 +128,7 @@ a:hover {
   background-color: #90b9d3 !important;
 }
 
+/*Bouton de désinscription de the newsletter plugin*/
 .tnp-button-unsubscribe {
   display: flex;
   justify-content: center;
@@ -116,4 +155,15 @@ a:hover {
 }
 .tnp-article h1.tnp-article-title {
   text-align: center;
+}
+.tnp-article {
+  /*p.tnp-article-text {
+
+  }
+  .tnp-article-button {
+
+  }
+  .tnp-article-signature {
+
+  }*/
 }/*# sourceMappingURL=main-style.css.map */

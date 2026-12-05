@@ -5,14 +5,9 @@
 @use 'settings' as *;//Intégre le _settings.scss(Toutes les variables SCSS)
 
 .site-header {
-    padding-top: var(--wp-admin--admin-bar--height, 0px);
-    display: flex;
-    flex-direction: row;
-    position: fixed;
-    top: 0;
     width: 100%;
-    z-index: 100;
     height: 100px;
+    background-color: $white-white;
     .logo-container {
         display: flex;
         flex-direction: column;
@@ -73,9 +68,6 @@
 }
 
 .site-content {
-    flex: 1;
-    margin-top: 100px;
-    padding: 0 clamp(15px, 1.5vw, 30px);
     .page-content {
         display: flex;
         flex-direction: column;
@@ -95,7 +87,7 @@
         .footer-column {
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: flex-start;
             align-items: center;
             width: clamp(210px, 20%, 300px);
             padding: 5px;
@@ -116,14 +108,12 @@
             }
             
         }
-        .footer-infos {
-        }
+        /*.footer-infos {
+        }*/
         .footer-socials {
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            //gap: 20px;
             .socials-container {
                 display: flex;
                 flex-direction: row;
@@ -138,7 +128,6 @@
         }
         .footer-menu {
             display: flex;
-            justify-content: center;
             .footer-menu-nav {
                 width: fit-content;
                 .footer-menu-container {
