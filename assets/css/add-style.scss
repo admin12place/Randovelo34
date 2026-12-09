@@ -58,19 +58,145 @@
         padding: 0 clamp(15px, 1.5vw, 30px) 0 0;
         gap: 15px;
         .social-link {
-            .social-image {
-                width: 35px;
-                height: auto;
-            }
+            
         }
-
     }
 }
 
 .site-content {
-    .page-content {
+    display: flex;
+    flex-direction: column;
+    .main-slider {
+        .front-page-slider {
+            width: 100%;
+            height: clamp(300px, 40vw, 500px);
+            object-fit: cover;
+        }
+    }
+    h1 {
+        text-align: center;
+    }
+    .news-content {
         display: flex;
-        flex-direction: column;
+        flex-direction: row;
+        justify-content: space-around;
+        margin-bottom: 20px;
+        .last-article-content {
+            display: flex;
+            flex-direction: row;
+            width: 55%;
+            .wp-article {
+                display: flex;
+                flex-direction: row;
+                gap: 25px;
+                padding: 15px;
+                border: 1px solid $ocean-light;
+                border-radius: 15px;
+                background-color: $azur-white;
+                .wp-article-content {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: space-around;
+                    width: 48%;
+                    .wp-article-title {
+                        width: 100%;
+                        margin: 15px 0 0 0;
+                    }
+                    .wp-article-text {
+                        width: 100%;
+                    }
+                }
+                .wp-article-image {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    width: 48%;
+                    .thumbnail {
+                        height: 100%;
+                        width: 100%;
+                        object-fit: cover;
+                        border-radius: 10px;
+                    }
+                }
+            }
+        }
+        .last-network-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 40%;
+            padding: 15px;
+            border: 1px solid $ocean-light;
+            border-radius: 15px;
+            background-color: $azur-white;
+            .network-title {
+                display: flex;
+                margin: 0;
+                gap: 0.5vw;
+                .wp-article-title {
+                    margin: 0;
+                }
+            }
+            #sb_instagram {
+                display: flex;
+                flex-direction: row;
+                gap: 2vw;
+                justify-content: center;
+                padding: 0 !important;
+                height: fit-content;
+                .sb_instagram_header {
+                    width: fit-content;
+                    overflow: visible;
+                    .sbi_header_text {
+                        display: none;
+                        flex-direction: column;
+                    }
+                }
+                #sbi_images {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    width: fit-content;
+                    padding: 0;
+                    margin: 0;
+                
+                    .sbi_item,
+                    .sbi_type_image,
+                    .sbi_photo_wrap {
+                        width: fit-content !important;
+                        height: fit-content;
+                    }
+                
+                    .sbi_photo {
+                        display: flex;
+                        align-items: center;
+                        justify-content: right;
+                        width: fit-content !important;
+                        height: fit-content !important;
+                        background-size: contain !important;
+                        img {
+                            display: block;
+                            width: 90%;
+                            height: auto;
+                            border-radius: 15px;
+                        }
+                    }
+                }
+            }
+            #sbi_load {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: start;
+                max-width: 40%;
+                .sbi_load_btn {
+                    margin: 0 !important;
+                }
+                .sbi_follow_btn {
+                    margin: 0 !important;
+                }
+            }
+        } 
     }
 }
 

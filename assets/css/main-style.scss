@@ -10,9 +10,14 @@
     --admin-bar-height: var(--wp-admin--admin-bar--height, 0px);
 }
 
+body, header {
+    max-width: 1520px;
+}
+
 body {
     display: flex;
     flex-direction: column;
+    margin: auto;
     min-height: calc(100vh - var(--admin-bar-height));
     font-family: $nunito_sans;
 }
@@ -58,7 +63,7 @@ a{
     transition: color 0.4s ease, scale 0.4s ease;
     &:hover {
         color: $azur-light;
-        scale: 1.2;
+        scale: 1.1;
     }
 }
 
@@ -70,6 +75,20 @@ a{
 .conceptor {
     font-style: italic;
     font-weight: 800;
+}
+
+.icons {
+    width: clamp(50px, 6vw, 100px);
+    height: auto;
+}
+
+.italic {
+    font-style: italic;
+}
+
+.social-image {
+    width: 35px;
+    height: auto;
 }
 
 /*CSS DU FORMULAIRE D'INSCRIPTION DU FOOTER*/

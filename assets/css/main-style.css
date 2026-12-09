@@ -13,9 +13,14 @@
   --admin-bar-height: var(--wp-admin--admin-bar--height, 0px);
 }
 
+body, header {
+  max-width: 1520px;
+}
+
 body {
   display: flex;
   flex-direction: column;
+  margin: auto;
   min-height: calc(100vh - var(--admin-bar-height));
   font-family: "Nunito sans", sans-serif;
 }
@@ -62,7 +67,7 @@ a {
 }
 a:hover {
   color: #90b9d3;
-  scale: 1.2;
+  scale: 1.1;
 }
 
 .page-content {
@@ -73,6 +78,20 @@ a:hover {
 .conceptor {
   font-style: italic;
   font-weight: 800;
+}
+
+.icons {
+  width: clamp(50px, 6vw, 100px);
+  height: auto;
+}
+
+.italic {
+  font-style: italic;
+}
+
+.social-image {
+  width: 35px;
+  height: auto;
 }
 
 /*CSS DU FORMULAIRE D'INSCRIPTION DU FOOTER*/

@@ -114,3 +114,74 @@ function rv34_get_posts_by_cpt($post_type, $slug = null) {
 
     return $posts;
 }
+
+/*Retourne les posts ciblés selon la requête générale*/
+function get_any_posts($post_type, $post_status, $post_qte, $post_orderby, $post_order) {
+    $args = array(
+        'post_type'      => $post_type,
+        'post_status'    => $post_status,
+        'posts_per_page' => $post_qte,
+        'orderby'        => $post_orderby,
+        'order'          => $post_order
+    );
+
+    $selected_posts = [];
+
+    $posts = new WP_Query($args);
+
+    if ($posts->have_posts()) :
+        while ($posts->have_posts()) :
+            $posts->the_post();
+
+            $selected_posts[] = array(
+                'id'      => get_the_ID(),
+                'title'   => get_the_title(),
+                'url'     => get_permalink(),
+                'excerpt' => get_the_excerpt(),
+                'content' => get_the_content(),
+                'date'    => get_the_date('d/m/Y'),
+                'image'   => get_the_post_thumbnail_url(get_the_ID(), 'large')
+            );
+        endwhile;
+
+        wp_reset_postdata();
+
+    endif;
+
+    return $selected_posts;
+}
+
+/*Retourne les images en fonction de leur catégorie*/
+function get_media_by_category($category_slug) {
+    $args = array(
+        'post_type'      => 'attachment',
+        'post_status'    => 'inherit',
+        'post_mime_type' => 'image',
+        'posts_per_page' => -1,
+        'orderby'        => 'rand',
+        'tax_query'      => array(
+            array(
+                'taxonomy' => 'media_category',
+                'field'    => 'slug',
+                'terms'    => $category_slug
+            )
+        )
+    );
+
+    $media = get_posts($args);
+    $images = [];
+
+    foreach ($media as $image) {
+        $images[] = array(
+            'id'    => $image->ID,
+            'url'   => wp_get_attachment_image_url($image->ID, 'large'),
+            'alt'   => get_post_meta($image->ID, '_wp_attachment_image_alt', true),
+            'title' => get_the_title($image->ID),
+            'caption'     => wp_get_attachment_caption($image->ID),
+            'description' => $image->post_content,
+            'link'  => get_field('url_link', $image->ID)
+        );
+    }
+
+    return $images;
+}

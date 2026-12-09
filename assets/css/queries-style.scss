@@ -4,8 +4,34 @@
 
 @use 'settings' as *;//Intégre le _settings.scss(Toutes les variables SCSS)
 
-@media (max-width: 1200px) {
-
+@media (max-width: 920px) {
+    .site-content{
+        .news-content {
+            flex-direction: column;
+            gap: 25px;
+            .last-article-content {
+                width: 100%;
+                padding: 0;
+                .wp-article {
+                    justify-content: space-between;
+                    .wp-article-content {
+                        width: 48%;
+                    }
+                }
+            }
+            .last-network-content {
+                width: 100%;
+                margin-bottom: 15px;
+                padding: 0;
+                #sb_instagram {
+                     padding-bottom: 15px !important;
+                     #sbi_load {
+                        padding: 0 2vw;
+                     }
+                }
+            }
+        }
+    }
 }
 
 @media (max-width: 783px) {//Tablettes
@@ -89,4 +115,31 @@
             height: auto;
         }
     }
+    .site-content {
+        .news-content {
+            .last-article-content {
+                .wp-article {
+                    flex-direction: column;
+                    .wp-article-content {
+                        display: flex;
+                        flex-direction: column;
+                        width: 100%;
+                        .wp-article-text {
+                            width: auto;
+                        }
+                        .wp-article-title {
+                        width: 100%;
+                        }
+                    }    
+                    .wp-article-image {
+                        display: flex;
+                        justify-content: center;
+                        width: 100%;
+                    }
+                }
+            
+            }
+        }
+    }
+    
 }

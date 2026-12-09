@@ -7,6 +7,33 @@
 /***********************************/
 /*Les polices de caractère*/
 /*Les couleurs*/
+@media (max-width: 920px) {
+  .site-content .news-content {
+    flex-direction: column;
+    gap: 25px;
+  }
+  .site-content .news-content .last-article-content {
+    width: 100%;
+    padding: 0;
+  }
+  .site-content .news-content .last-article-content .wp-article {
+    justify-content: space-between;
+  }
+  .site-content .news-content .last-article-content .wp-article .wp-article-content {
+    width: 48%;
+  }
+  .site-content .news-content .last-network-content {
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 0;
+  }
+  .site-content .news-content .last-network-content #sb_instagram {
+    padding-bottom: 15px !important;
+  }
+  .site-content .news-content .last-network-content #sb_instagram #sbi_load {
+    padding: 0 2vw;
+  }
+}
 @media (max-width: 783px) {
   .site-header .logo-container {
     display: flex;
@@ -77,5 +104,24 @@
   .site-footer .footer-basis {
     flex-direction: column;
     height: auto;
+  }
+  .site-content .news-content .last-article-content .wp-article {
+    flex-direction: column;
+  }
+  .site-content .news-content .last-article-content .wp-article .wp-article-content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  .site-content .news-content .last-article-content .wp-article .wp-article-content .wp-article-text {
+    width: auto;
+  }
+  .site-content .news-content .last-article-content .wp-article .wp-article-content .wp-article-title {
+    width: 100%;
+  }
+  .site-content .news-content .last-article-content .wp-article .wp-article-image {
+    display: flex;
+    justify-content: center;
+    width: 100%;
   }
 }/*# sourceMappingURL=queries-style.css.map */
