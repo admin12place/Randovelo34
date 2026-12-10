@@ -46,6 +46,35 @@
                     gap: 15px;
                     margin: 0;
                     padding: 10px 0;
+                    .menu-item {
+                        position: relative;
+                        .sub-menu {
+                            position: absolute;
+                            border: 1px solid $ocean-light;
+                            border-radius: 15px;
+                            padding: 10px;
+                            background-color: $azur-white;
+                            z-index: 1001;
+                            opacity: 0;
+                            visibility: hidden;
+                            pointer-events: none;
+                            transition: opacity 0.3s ease, visibility 0.3s ease;
+                            .menu-item {
+                                margin: 5px 0;
+                                a {
+                                    white-space: nowrap;
+                                }
+                            }
+                        }
+                        &:hover {
+                            .sub-menu {
+                                opacity: 1;
+                                visibility: visible;
+                                pointer-events: auto;
+                            }
+                        }
+                    }
+                    
                 }
             }
         }
@@ -57,25 +86,58 @@
         align-items: center;
         padding: 0 clamp(15px, 1.5vw, 30px) 0 0;
         gap: 15px;
-        .social-link {
+        /*.social-link {
             
-        }
+        }*/
     }
 }
 
 .site-content {
     display: flex;
     flex-direction: column;
+    margin-top: 10vw;
     .main-slider {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         .front-page-slider {
             width: 100%;
             height: clamp(300px, 40vw, 500px);
             object-fit: cover;
         }
+        .page-title {
+            position: absolute;
+            z-index: 1;
+            margin: 0;
+            text-align: center;
+            color: $white-white;
+            font-size: clamp(24px, 4vw, 48px);
+        }
     }
-    h1 {
-        text-align: center;
+
+    .content-container {
+        display: flex;
+        flex-direction: column;
+        width: 80%;
+        margin: 20px auto;
+        font-size: 15px;
+        p {
+            margin: 0;
+            &::first-letter {
+                float: left;
+                font-size: 1.5em;
+                font-weight: bold;
+                line-height: 0.8;
+                padding-right: 0px;
+                padding-top: 0px;
+            }
+        }
+        h2 {
+            margin: 20px 0 10px 10px;
+        }
     }
+
     .news-content {
         display: flex;
         flex-direction: row;
@@ -198,6 +260,13 @@
             }
         } 
     }
+    .main-text {
+        .main-text-container {
+            .main-text-texte {
+                font-size: 1.1em;
+            }
+        }
+    }
 }
 
 .site-footer {
@@ -291,5 +360,45 @@
         p {
             text-align: center;
         }
+    }
+}
+
+/*La modale image (pages et galerie)*/
+.image-modal {
+    //display: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+
+    justify-content: center;
+    align-items: center;
+
+    &.active {
+        display: flex;
+        opacity: 1;
+        visibility: visible;
+    }
+
+    #modal-image {
+        max-width: 90%;
+        max-height: 90vh;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .modal-close {
+        position: absolute;
+        top: 20px;
+        right: 35px;
+        color: white;
+        font-size: 45px;
+        cursor: pointer;
     }
 }

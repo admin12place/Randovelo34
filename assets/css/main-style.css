@@ -94,6 +94,28 @@ a:hover {
   height: auto;
 }
 
+figcaption {
+  font-size: clamp(11px, 0.8vw, 13px) !important;
+  font-style: italic;
+  color: #04547e;
+}
+
+.wp-block-columns {
+  margin-top: 1.75em !important;
+  margin-bottom: 0 !important;
+}
+
+.wp-block-image img {
+  cursor: zoom-in;
+  scale: 1;
+  transition: scale 0.5s ease;
+}
+.wp-block-image img:hover {
+  scale: 1.1;
+  background-color: #ffffff;
+  border: 1px solid #5c8ca9;
+}
+
 /*CSS DU FORMULAIRE D'INSCRIPTION DU FOOTER*/
 .tnp-subscription {
   display: flex;

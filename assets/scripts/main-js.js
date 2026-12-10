@@ -21,5 +21,44 @@ if (menuItems.length > 0) {
 
 }
 
+/*GESTION DE LA MODALE IMAGE AU CLICK SUR L'IMAGE*/
+document.addEventListener('DOMContentLoaded', () => {
+
+    const modal = document.getElementById('image-modal');
+    const modalImage = document.getElementById('modal-image');
+    const closeButton = document.querySelector('.modal-close');
+
+    // Ouverture de la modale
+    document.querySelectorAll('.wp-block-image img').forEach(image => {
+
+        image.addEventListener('click', () => {
+            modalImage.src = image.src;
+            modalImage.alt = image.alt;
+            modal.classList.add('active');
+        });
+
+    });
+
+    // Fermeture avec la croix
+    closeButton.addEventListener('click', () => {
+        modal.classList.remove('active');
+    });
+
+    // Fermeture en cliquant sur le fond
+    modal.addEventListener('click', (event) => {
+        if (event.target === modal) {
+            modal.classList.remove('active');
+        }
+    });
+
+    // Fermeture avec Echap
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            modal.classList.remove('active');
+        }
+    });
+
+});
+
 
 

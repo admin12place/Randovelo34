@@ -52,6 +52,32 @@
   margin: 0;
   padding: 10px 0;
 }
+.site-header .menu-container nav .primary-menu-container .menu-wrapper .menu-item {
+  position: relative;
+}
+.site-header .menu-container nav .primary-menu-container .menu-wrapper .menu-item .sub-menu {
+  position: absolute;
+  border: 1px solid #04709e;
+  border-radius: 15px;
+  padding: 10px;
+  background-color: #e5eff5;
+  z-index: 1001;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.site-header .menu-container nav .primary-menu-container .menu-wrapper .menu-item .sub-menu .menu-item {
+  margin: 5px 0;
+}
+.site-header .menu-container nav .primary-menu-container .menu-wrapper .menu-item .sub-menu .menu-item a {
+  white-space: nowrap;
+}
+.site-header .menu-container nav .primary-menu-container .menu-wrapper .menu-item:hover .sub-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
 .site-header .socials-container {
   display: flex;
   flex-direction: row;
@@ -59,10 +85,21 @@
   align-items: center;
   padding: 0 clamp(15px, 1.5vw, 30px) 0 0;
   gap: 15px;
+  /*.social-link {
+
+  }*/
 }
+
 .site-content {
   display: flex;
   flex-direction: column;
+  margin-top: 10vw;
+}
+.site-content .main-slider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .site-content .main-slider .front-page-slider {
   width: 100%;
@@ -70,8 +107,34 @@
   -o-object-fit: cover;
      object-fit: cover;
 }
-.site-content h1 {
+.site-content .main-slider .page-title {
+  position: absolute;
+  z-index: 1;
+  margin: 0;
   text-align: center;
+  color: #ffffff;
+  font-size: clamp(24px, 4vw, 48px);
+}
+.site-content .content-container {
+  display: flex;
+  flex-direction: column;
+  width: 80%;
+  margin: 20px auto;
+  font-size: 15px;
+}
+.site-content .content-container p {
+  margin: 0;
+}
+.site-content .content-container p::first-letter {
+  float: left;
+  font-size: 1.5em;
+  font-weight: bold;
+  line-height: 0.8;
+  padding-right: 0px;
+  padding-top: 0px;
+}
+.site-content .content-container h2 {
+  margin: 20px 0 10px 10px;
 }
 .site-content .news-content {
   display: flex;
@@ -201,6 +264,9 @@
 .site-content .news-content .last-network-content #sbi_load .sbi_follow_btn {
   margin: 0 !important;
 }
+.site-content .main-text .main-text-container .main-text-texte {
+  font-size: 1.1em;
+}
 
 .site-footer {
   color: #244454;
@@ -289,4 +355,40 @@
 }
 .site-footer .footer-basis p {
   text-align: center;
+}
+
+/*La modale image (pages et galerie)*/
+.image-modal {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  justify-content: center;
+  align-items: center;
+}
+.image-modal.active {
+  display: flex;
+  opacity: 1;
+  visibility: visible;
+}
+.image-modal #modal-image {
+  max-width: 90%;
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+.image-modal .modal-close {
+  position: absolute;
+  top: 20px;
+  right: 35px;
+  color: white;
+  font-size: 45px;
+  cursor: pointer;
 }/*# sourceMappingURL=add-style.css.map */

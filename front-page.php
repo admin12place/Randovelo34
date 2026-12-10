@@ -1,6 +1,7 @@
 <?php get_header(); ?>
 
 <main class="site-content">
+
     <section class="main-slider">
         <?php
             $media_sliders = get_media_by_category('front-slider');
@@ -18,43 +19,29 @@
             endif;
         ?>
     </section>
-    <h1>Dernières parutions</h1>
-    <section class="news-content">
-        
-        <article class="last-article-content">
-            <?php
-                $last_post = get_any_posts('post', 'publish', 1, 'date', 'DESC');
-                if (!empty($last_post)) { 
-                    $last_post_id = $last_post[0] -> ID; ?>
 
-                    <div class="wp-article">
-                        <div class="wp-article-content">
-                            <h2 class="wp-article-title"><?php echo $last_post[0]['title']; ?></h1>
-                            <p class="wp-article-text">
-                                <?php echo $last_post[0]['excerpt']; ?>
-                                <a href="<?php echo esc_url(get_permalink($post_id)); ?>">[Lire la suite...]</a>
-                            </p>
-                        </div>
+    <section class="main-text">
+        <?php $main_text = rv34_get_posts_by_cpt('option', 'home-page-texte');
+            $titre_h1 = get_field('title_display', $main_text->ID);
+            $sous_titre = get_field('subtitle', $main_text->ID);
+            $main_text = get_field('main_text', $main_text->ID);
+            $lien = get_field('link', $main_text->ID);
+            $mail = get_field('mail', $main_text->ID);
+            $image_url = get_field('image', $main_text->ID);
+        ?>
 
-                        <div class="wp-article-image">
-                            <img class="thumbnail" src="<?php echo $last_post[0]['image']; ?>">
-                        </div>
-                        
-                    </div><?php
-                }
-            ?>
-        </article>
-
-        <article class="last-network-content">
-            <div class="network-title">
-                <h2 class="wp-article-title">Randovelo34 sur instagram</h2>
-                <img class="social-image" src="https://randovelo34.local/wp-content/uploads/2026/11/instagram.ico.web_.png" alt="Logo de la marque Instagram">
+        <article class="main-text-container">
+            <div class="main-text-titles">
+                <h1 class="main-text-first-title"><?php echo $titre_h1; ?></h1>
+                <h2 class="main-text-subtitle"><?php echo $sous_titre; ?></h2>
             </div>
-            
-            <?php echo do_shortcode('[instagram-feed feed=1]'); ?>
-
+            <div class="main-text-texte">
+                <?php echo wpautop(wp_kses_post($main_text)); ?>
+            </div>
         </article>
     </section>
+
+    <?php get_template_part('templates/news-content'); ?>
 
 </main>
 
