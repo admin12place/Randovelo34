@@ -86,6 +86,10 @@ a{
     font-style: italic;
 }
 
+.posts-date {
+    margin: 0;
+}
+
 .social-image {
     width: 35px;
     height: auto;
@@ -98,18 +102,17 @@ figcaption {
 }
 
 .wp-block-columns {
-    margin-top: 1.75em !important;
+    margin-top: 1.75em ;
     margin-bottom: 0 !important;
 }
 
 .wp-block-image img {
     cursor: zoom-in;
-    scale: 1;
-    transition: scale 0.5s ease;
+    transition: filter 0.5s ease;
     &:hover {
-        scale: 1.1;
+        filter: saturate(1.8);
         background-color: $white-white;
-        border: 1px solid $azur-dark;
+        border: 3px solid $azur-dark;
     }
 }
 
@@ -207,4 +210,3 @@ figcaption {
 
     }*/
 }
-

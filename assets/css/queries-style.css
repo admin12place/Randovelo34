@@ -124,4 +124,27 @@
     justify-content: center;
     width: 100%;
   }
+  .site-content .articles-container .last-article-content {
+    width: 100%;
+  }
+  .site-content .articles-container .last-article-content .wp-article {
+    display: flex;
+    flex-direction: column;
+  }
+  .site-content .articles-container .last-article-content .wp-article .wp-article-content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  .site-content .articles-container .last-article-content .wp-article .wp-article-content .wp-article-text {
+    width: auto;
+  }
+  .site-content .articles-container .last-article-content .wp-article .wp-article-content .wp-article-title {
+    width: 100%;
+  }
+  .site-content .articles-container .last-article-content .wp-article .wp-article-image {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
 }/*# sourceMappingURL=queries-style.css.map */

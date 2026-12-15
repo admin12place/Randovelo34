@@ -136,57 +136,119 @@
 .site-content .content-container h2 {
   margin: 20px 0 10px 10px;
 }
-.site-content .news-content {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-around;
-  margin-bottom: 20px;
+.site-content .articles-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 340px));
+  row-gap: calc(30px + 2vw);
+  -moz-column-gap: 2vw;
+       column-gap: 2vw;
+  justify-content: center;
+  align-items: stretch;
+  margin: 20px 0;
 }
-.site-content .news-content .last-article-content {
-  display: flex;
-  flex-direction: row;
-  width: 55%;
+.site-content .articles-container .last-article-content {
+  width: 340px;
 }
-.site-content .news-content .last-article-content .wp-article {
+.site-content .articles-container .last-article-content .wp-article {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
+  width: 308px;
+  height: 100%;
   gap: 25px;
   padding: 15px;
   border: 1px solid #04709e;
   border-radius: 15px;
-  background-color: #e5eff5;
+  background: linear-gradient(to top, #e5eff5, #ffffff);
 }
-.site-content .news-content .last-article-content .wp-article .wp-article-content {
+.site-content .articles-container .last-article-content .wp-article .wp-article-content {
   display: flex;
   flex-direction: column;
   align-items: space-around;
-  width: 48%;
+  justify-content: center;
+  width: 100%;
 }
-.site-content .news-content .last-article-content .wp-article .wp-article-content .wp-article-title {
+.site-content .articles-container .last-article-content .wp-article .wp-article-content .wp-article-title {
   width: 100%;
   margin: 15px 0 0 0;
 }
-.site-content .news-content .last-article-content .wp-article .wp-article-content .wp-article-text {
+.site-content .articles-container .last-article-content .wp-article .wp-article-content .wp-article-text {
   width: 100%;
 }
-.site-content .news-content .last-article-content .wp-article .wp-article-image {
+.site-content .articles-container .last-article-content .wp-article .wp-article-image {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 48%;
+  width: 100%;
 }
-.site-content .news-content .last-article-content .wp-article .wp-article-image .thumbnail {
+.site-content .articles-container .last-article-content .wp-article .wp-article-image .thumbnail {
   height: 100%;
   width: 100%;
   -o-object-fit: cover;
      object-fit: cover;
   border-radius: 10px;
 }
+.site-content .news-content {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.site-content .news-content .last-article-content {
+  width: 60%;
+}
+.site-content .news-content .last-article-content .wp-article {
+  padding: 15px;
+  border: 1px solid #04709e;
+  border-radius: 15px;
+  background-color: #e5eff5;
+}
+.site-content .news-content .last-article-content .wp-article .last-article-link {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  width: 100%;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+.site-content .news-content .last-article-content .wp-article .last-article-link:hover {
+  color: #90b9d3;
+  scale: 1;
+}
+.site-content .news-content .last-article-content .wp-article .last-article-link .wp-article-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+}
+.site-content .news-content .last-article-content .wp-article .last-article-link .wp-article-content .wp-article-title {
+  width: 100%;
+  margin: 15px 0;
+}
+.site-content .news-content .last-article-content .wp-article .last-article-link .wp-article-content .wp-article-text {
+  width: 100%;
+}
+.site-content .news-content .last-article-content .wp-article .last-article-link .wp-article-image {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.site-content .news-content .last-article-content .wp-article .last-article-link .wp-article-image .thumbnail {
+  display: block;
+  width: 100%;
+  height: 250px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: 15px;
+}
 .site-content .news-content .last-network-content {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 40%;
+  width: 35%;
   padding: 15px;
   border: 1px solid #04709e;
   border-radius: 15px;
@@ -266,6 +328,17 @@
 }
 .site-content .main-text .main-text-container .main-text-texte {
   font-size: 1.1em;
+}
+.site-content .full-news {
+  width: 90%;
+  margin: 20px auto;
+  border: 1px solid #04709e;
+  border-radius: 15px;
+  background: linear-gradient(to top, #e5eff5, #ffffff);
+  padding: 15px;
+}
+.site-content .full-news .wp-block-column .wp-block-image img {
+  border-radius: 15px;
 }
 
 .site-footer {

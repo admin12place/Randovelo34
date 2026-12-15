@@ -140,6 +140,32 @@
             
             }
         }
+        .articles-container {
+
+            .last-article-content {
+                width: 100%;
+                .wp-article {
+                    display: flex;
+                    flex-direction: column;
+                    .wp-article-content {
+                        display: flex;
+                        flex-direction: column;
+                        width: 100%;
+                        .wp-article-text {
+                            width: auto;
+                        }
+                        .wp-article-title {
+                        width: 100%;
+                        }
+                    }    
+                    .wp-article-image {
+                        display: flex;
+                        justify-content: center;
+                        width: 100%;
+                    }
+                }
+            }
+        }
     }
     
 }
