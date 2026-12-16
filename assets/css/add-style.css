@@ -340,6 +340,55 @@
 .site-content .full-news .wp-block-column .wp-block-image img {
   border-radius: 15px;
 }
+.site-content .gallery-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 340px));
+  justify-content: center;
+  gap: 20px;
+}
+.site-content .gallery-container .gallery-item .image-container img {
+  width: 340px;
+  height: auto;
+  border: 1px;
+  border-radius: 15px;
+  transition: filter 0.5s ease;
+}
+.site-content .gallery-container .gallery-item .image-container img:hover {
+  cursor: zoom-in;
+  filter: grayscale(100%);
+  border: 1px solid #5c8ca9;
+  width: 337px;
+}
+.site-content .gallery-pagination {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+.site-content .gallery-pagination ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.site-content .gallery-pagination a,
+.site-content .gallery-pagination span {
+  display: block;
+  padding: 10px 15px;
+  border: 1px solid #86acc4;
+  border-radius: 5px;
+  text-decoration: none;
+  color: #244454;
+  transition: all 0.3s ease;
+}
+.site-content .gallery-pagination a:hover,
+.site-content .gallery-pagination .current {
+  background: #5c8ca9;
+  color: #ffffff;
+  border-color: #04547e;
+}
 
 .site-footer {
   color: #244454;

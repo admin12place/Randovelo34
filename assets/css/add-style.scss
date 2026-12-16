@@ -345,6 +345,65 @@
             }
         }
     }
+    .gallery-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(340px, 340px));
+        justify-content: center;
+        gap: 20px;
+        .gallery-item {
+            .image-container {
+                img {
+                    width: 340px;
+                    height: auto;
+                    border: 1px;
+                    border-radius: 15px;
+                    transition: filter 0.5s ease;
+                    &:hover {
+                    cursor: zoom-in;
+                    filter: grayscale(100%);
+                    border: 1px solid $azur-dark;
+                    width: 337px;
+                    }
+                }
+            }
+        }
+    }
+
+    .gallery-pagination {
+
+        display: flex;
+        justify-content: center;
+        margin: 20px 0;
+    
+        ul {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+    
+        a,
+        span {
+            display: block;
+            padding: 10px 15px;
+            border: 1px solid $azur-medium;
+            border-radius: 5px;
+            text-decoration: none;
+            color: $ocean-dark;
+            transition: all 0.3s ease;
+        }
+    
+        a:hover,
+        .current {
+            background: $azur-dark;
+            color: $white-white;
+            border-color: $ocean-medium;
+        }
+    
+    }
 }
 
 .site-footer {
